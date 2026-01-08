@@ -1,0 +1,172 @@
+2025-10-30 15:59:11,570 [INFO]: Using DataParallel on GPUs: [0, 1, 2, 3]
+2025-10-30 15:59:11,676 [INFO]: Model moved to device: cuda
+2025-10-30 15:59:11,676 [INFO]: DataParallel(
+  (module): UNetResNet(
+    (encoder1): Sequential(
+      (0): Conv2d(9, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+    )
+    (encoder2): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential()
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential()
+      )
+    )
+    (encoder3): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential(
+          (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential()
+      )
+    )
+    (encoder4): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential(
+          (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential()
+      )
+    )
+    (encoder5): Sequential(
+      (0): BasicBlock(
+        (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential(
+          (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+          (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        )
+      )
+      (1): BasicBlock(
+        (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+        (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (shortcut): Sequential()
+      )
+    )
+    (upconv4): ConvTranspose2d(512, 256, kernel_size=(2, 2), stride=(2, 2))
+    (decoder4): Sequential(
+      (0): Conv2d(512, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+    (upconv3): ConvTranspose2d(256, 128, kernel_size=(2, 2), stride=(2, 2))
+    (decoder3): Sequential(
+      (0): Conv2d(256, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+    (upconv2): ConvTranspose2d(128, 64, kernel_size=(2, 2), stride=(2, 2))
+    (decoder2): Sequential(
+      (0): Conv2d(128, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+    (upconv1): ConvTranspose2d(64, 64, kernel_size=(2, 2), stride=(2, 2))
+    (decoder1): Sequential(
+      (0): Conv2d(128, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (2): ReLU(inplace=True)
+      (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (5): ReLU(inplace=True)
+    )
+    (final_conv): Conv2d(64, 9, kernel_size=(1, 1), stride=(1, 1))
+  )
+)
+2025-10-30 15:59:13,134 [INFO]: Train Epoch: 36, 0/141 (0%), Loss: 47554408.000000
+2025-10-30 15:59:17,319 [INFO]: Train Epoch: 36, 20/141 (14%), Loss: 47550776.000000
+2025-10-30 15:59:22,437 [INFO]: Train Epoch: 36, 40/141 (28%), Loss: 47511880.000000
+2025-10-30 15:59:27,749 [INFO]: Train Epoch: 36, 60/141 (43%), Loss: 47578212.000000
+2025-10-30 15:59:33,039 [INFO]: Train Epoch: 36, 80/141 (57%), Loss: 47552948.000000
+2025-10-30 15:59:38,500 [INFO]: Train Epoch: 36, 100/141 (71%), Loss: 47524596.000000
+2025-10-30 15:59:43,977 [INFO]: Train Epoch: 36, 120/141 (85%), Loss: 47556960.000000
+2025-10-30 15:59:49,537 [INFO]: Train Epoch: 36, 140/141 (99%), Loss: 47478304.000000
+2025-10-30 15:59:49,537 [INFO]: Train Epoch: 36, total Loss: 6703960664.000000, mean Loss: 47545820.312057
+2025-10-30 15:59:49,897 [INFO]: Train Epoch: 37, 0/141 (0%), Loss: 47510708.000000
+2025-10-30 15:59:54,953 [INFO]: Train Epoch: 37, 20/141 (14%), Loss: 47506544.000000
+2025-10-30 15:59:59,683 [INFO]: Train Epoch: 37, 40/141 (28%), Loss: 47467476.000000
+2025-10-30 16:00:04,357 [INFO]: Train Epoch: 37, 60/141 (43%), Loss: 47533828.000000
+2025-10-30 16:00:09,139 [INFO]: Train Epoch: 37, 80/141 (57%), Loss: 47507572.000000
+2025-10-30 16:00:13,799 [INFO]: Train Epoch: 37, 100/141 (71%), Loss: 47479848.000000
+2025-10-30 16:00:18,450 [INFO]: Train Epoch: 37, 120/141 (85%), Loss: 47511588.000000
+2025-10-30 16:00:23,131 [INFO]: Train Epoch: 37, 140/141 (99%), Loss: 47433652.000000
+2025-10-30 16:00:23,131 [INFO]: Train Epoch: 37, total Loss: 6697718984.000000, mean Loss: 47501553.078014
+2025-10-30 16:00:23,480 [INFO]: Train Epoch: 38, 0/141 (0%), Loss: 47465836.000000
+2025-10-30 16:00:28,259 [INFO]: Train Epoch: 38, 20/141 (14%), Loss: 47461288.000000
+2025-10-30 16:00:32,961 [INFO]: Train Epoch: 38, 40/141 (28%), Loss: 47422320.000000
+2025-10-30 16:00:37,642 [INFO]: Train Epoch: 38, 60/141 (43%), Loss: 47488428.000000
+2025-10-30 16:00:42,356 [INFO]: Train Epoch: 38, 80/141 (57%), Loss: 47462740.000000
+2025-10-30 16:00:47,024 [INFO]: Train Epoch: 38, 100/141 (71%), Loss: 47434348.000000
+2025-10-30 16:00:51,804 [INFO]: Train Epoch: 38, 120/141 (85%), Loss: 47466556.000000
+2025-10-30 16:00:56,558 [INFO]: Train Epoch: 38, 140/141 (99%), Loss: 47388136.000000
+2025-10-30 16:00:56,558 [INFO]: Train Epoch: 38, total Loss: 6691331584.000000, mean Loss: 47456252.368794
+2025-10-30 16:00:56,916 [INFO]: Train Epoch: 39, 0/141 (0%), Loss: 47420048.000000
+2025-10-30 16:01:01,679 [INFO]: Train Epoch: 39, 20/141 (14%), Loss: 47415668.000000
+2025-10-30 16:01:06,367 [INFO]: Train Epoch: 39, 40/141 (28%), Loss: 47377084.000000
+2025-10-30 16:01:11,020 [INFO]: Train Epoch: 39, 60/141 (43%), Loss: 47443304.000000
+2025-10-30 16:01:15,229 [INFO]: Train Epoch: 39, 80/141 (57%), Loss: 47417660.000000
+2025-10-30 16:01:19,424 [INFO]: Train Epoch: 39, 100/141 (71%), Loss: 47388340.000000
+2025-10-30 16:01:23,618 [INFO]: Train Epoch: 39, 120/141 (85%), Loss: 47420820.000000
+2025-10-30 16:01:27,791 [INFO]: Train Epoch: 39, 140/141 (99%), Loss: 47341824.000000
+2025-10-30 16:01:27,791 [INFO]: Train Epoch: 39, total Loss: 6684893780.000000, mean Loss: 47410594.184397
+2025-10-30 16:01:28,101 [INFO]: Train Epoch: 40, 0/141 (0%), Loss: 47373724.000000
+2025-10-30 16:01:32,297 [INFO]: Train Epoch: 40, 20/141 (14%), Loss: 47369080.000000
+2025-10-30 16:01:36,493 [INFO]: Train Epoch: 40, 40/141 (28%), Loss: 47331816.000000
+2025-10-30 16:01:40,814 [INFO]: Train Epoch: 40, 60/141 (43%), Loss: 47397200.000000
+2025-10-30 16:01:45,470 [INFO]: Train Epoch: 40, 80/141 (57%), Loss: 47371932.000000
+2025-10-30 16:01:50,123 [INFO]: Train Epoch: 40, 100/141 (71%), Loss: 47342132.000000
+2025-10-30 16:01:54,775 [INFO]: Train Epoch: 40, 120/141 (85%), Loss: 47373896.000000
+2025-10-30 16:01:59,520 [INFO]: Train Epoch: 40, 140/141 (99%), Loss: 47294636.000000
+2025-10-30 16:01:59,520 [INFO]: Train Epoch: 40, total Loss: 6678357704.000000, mean Loss: 47364239.035461
+2025-10-30 16:02:01,414 [INFO]: Saved inference sample: ./saved_models/samples/epoch_0040_batch_86.png
+2025-10-30 16:02:01,707 [INFO]: Train Epoch: 41, 0/141 (0%), Loss: 47326632.000000
+2025-10-30 16:02:05,886 [INFO]: Train Epoch: 41, 20/141 (14%), Loss: 47322340.000000
+2025-10-30 16:02:10,092 [INFO]: Train Epoch: 41, 40/141 (28%), Loss: 47285120.000000
+2025-10-30 16:02:14,275 [INFO]: Train Epoch: 41, 60/141 (43%), Loss: 47350232.000000
+2025-10-30 16:02:18,466 [INFO]: Train Epoch: 41, 80/141 (57%), Loss: 47326160.000000

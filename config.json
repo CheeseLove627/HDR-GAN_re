@@ -1,0 +1,32 @@
+{
+  "train_data": "/data/xiong/train",
+  "valid_data": "datasets/test.json",
+  "batch_size": 32,
+  "shuffle": false,
+  "preprocess": true,
+  "width": 1280,
+  "height": 1024,
+  "lr": 0.005,
+  "optimizer": "sgd",
+  "lr_decay": 0.9,
+  "lr_decay_patience": 6,
+  "epochs": 200,
+  "save_dir": "./saved_models",
+  "save_epochs": 5,
+  "early_stop": true,
+  "patience": 20,
+  "resume": true,
+  "resume_path": "./saved_models/model_best.pt",
+  "log_step": 20,
+  "max_grad_norm": 5.0,
+  "cuda": true,
+  "gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "config_file": "./config.json",
+  "seed": 1234,
+  "use_dataparallel": true
+}

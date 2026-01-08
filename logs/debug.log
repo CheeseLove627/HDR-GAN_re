@@ -1,0 +1,48 @@
+2025-10-30 15:58:48,582 [DEBUG]: 
+Running with the following configs:
+	train_data : /data/xiong/train
+	valid_data : datasets/test.json
+	batch_size : 32
+	shuffle : False
+	preprocess : True
+	width : 1280
+	height : 1024
+	lr : 0.005
+	optimizer : sgd
+	lr_decay : 0.9
+	lr_decay_patience : 6
+	epochs : 200
+	save_dir : ./saved_models
+	save_epochs : 5
+	early_stop : True
+	patience : 20
+	resume : True
+	resume_path : ./saved_models/model_best.pt
+	log_step : 20
+	max_grad_norm : 5.0
+	cuda : True
+	gpus : [0, 1, 2, 3]
+	config_file : ./config.json
+	seed : 1234
+	use_dataparallel : True
+
+
+2025-10-30 15:58:48,582 [DEBUG]: Config saved to file ./config.json
+2025-10-30 15:58:48,583 [DEBUG]: -----------read data-----------
+2025-10-30 15:58:48,583 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_162610.raw
+2025-10-30 15:58:50,519 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_160704.raw
+2025-10-30 15:58:52,731 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_160737.raw
+2025-10-30 15:58:54,862 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_162438.raw
+2025-10-30 15:58:57,016 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_160754.raw
+2025-10-30 15:58:58,767 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_163323.raw
+2025-10-30 15:59:00,564 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_162422.raw
+2025-10-30 15:59:02,364 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_162627.raw
+2025-10-30 15:59:04,641 [DEBUG]: Reading file: /data/xiong/train/IRdata9ch_250715_160827.raw
+2025-10-30 15:59:06,814 [DEBUG]: ------read data finished-------
+2025-10-30 15:59:11,680 [DEBUG]: Loading checkpoint: ./saved_models/model_best.pt...
+2025-10-30 15:59:11,743 [DEBUG]: Checkpoint loaded. Resume training from epoch 36
+2025-10-30 15:59:49,655 [DEBUG]: Saving current best: ./saved_models/model_best.pt...
+2025-10-30 16:00:23,237 [DEBUG]: Saving current best: ./saved_models/model_best.pt...
+2025-10-30 16:00:56,674 [DEBUG]: Saving current best: ./saved_models/model_best.pt...
+2025-10-30 16:01:27,891 [DEBUG]: Saving current best: ./saved_models/model_best.pt...
+2025-10-30 16:02:01,495 [DEBUG]: Saving current best: ./saved_models/model_best.pt...
